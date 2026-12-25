@@ -13,8 +13,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";</script>
+<script src="site.js" defer></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-15C5CNX67C"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -32,6 +34,7 @@
     <a href="#projects">Projects</a>
     <a href="#background">Background</a>
     <a href="#contact">Contact</a>
+    <button type="button" class="theme" id="theme" hidden>Dark</button>
   </nav>
 </header>
 
@@ -39,10 +42,10 @@
   <section class="opening">
     <img src="profil-web.jpg" width="840" height="1125" alt="Portrait of Ilham Khadafi" fetchpriority="high">
     <div>
-      <h1>I test trading signals and build machine learning models</h1>
-      <p class="lead">I study Statistics at Universitas Indonesia and graduate in August 2027.
-      <strong>I am looking for an internship from January to June 2027</strong> in quant
-      research, machine learning or data science.</p>
+      <h1>Quantitative research with statistics and AI models</h1>
+      <p class="lead">I check whether the results hold up after costs, luck and data the model has never seen. I study Statistics
+      at Universitas Indonesia and graduate in August 2027. <strong>I am looking for an internship from
+      January to June 2027</strong> in quant research, machine learning or data science.</p>
       <div class="actions">
         <a class="button main" href="mailto:ilhamkhadafi.dkh@gmail.com">Email me</a>
         <a class="button" href="CV_Ilham_Khadafi.pdf">Read my CV (PDF)</a>
@@ -65,49 +68,65 @@
         <span><i class="known"></i>Data I had seen</span>
         <span><i class="unseen"></i>Sealed year</span>
       </figcaption>
+      <div class="chart-bar" id="growth-bar" hidden>
+        <button type="button" class="button main" id="unseal" aria-pressed="false">Open the sealed year</button>
+        <p id="readout"></p>
+      </div>
+      <div class="chart" id="growth">
         <svg class="wide" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="Growth of one dollar after costs, on a log scale. It reaches 3.71 dollars in November 2025 and 4.74 dollars in November 2026.">
-          <path d="M34 257H904" stroke="#2b2b2f"/><text x="0" y="262">$1</text>
-          <path d="M34 161H904" stroke="#2b2b2f"/><text x="0" y="166">$2</text>
-          <path d="M34 64H904" stroke="#2b2b2f"/><text x="0" y="69">$4</text>
+          <path d="M34 257H904" class="grid"/><text x="0" y="262">$1</text>
+          <path d="M34 161H904" class="grid"/><text x="0" y="166">$2</text>
+          <path d="M34 64H904" class="grid"/><text x="0" y="69">$4</text>
           <text x="92" y="295" text-anchor="middle">2021</text>
           <text x="229" y="295" text-anchor="middle">2022</text>
           <text x="366" y="295" text-anchor="middle">2023</text>
           <text x="504" y="295" text-anchor="middle">2024</text>
           <text x="641" y="295" text-anchor="middle">2025</text>
           <text x="779" y="295" text-anchor="middle">2026</text>
-          <path d="M34 257L37 255L39 254L42 259L45 258L47 258L50 256L52 253L55 251L58 252L60 253L63 252L66 250L68 243L71 248L74 244L76 240L79 245L81 242L84 241L87 236L89 218L92 214L95 222L97 223L100 220L102 219L105 209L108 213L110 212L113 213L116 217L118 213L121 212L124 202L126 200L129 196L131 188L134 179L137 183L139 174L142 172L145 172L147 172L150 174L153 177L155 176L158 176L160 177L163 176L166 176L168 164L171 173L174 177L176 177L179 176L182 176L184 176L187 168L189 167L192 165L195 166L197 162L200 160L203 158L205 152L208 150L210 152L213 151L216 147L218 149L221 151L224 149L226 152L229 152L232 153L234 150L237 147L239 151L242 153L245 153L247 155L250 154L253 149L255 140L258 140L261 140L263 141L266 146L268 146L271 144L274 140L276 143L279 145L282 147L284 147L287 149L290 148L292 147L295 149L297 151L300 149L303 148L305 149L308 150L311 150L313 152L316 154L318 153L321 153L324 151L326 151L329 152L332 152L334 151L337 148L340 151L342 155L345 155L347 153L350 155L353 155L355 157L358 157L361 156L363 155L366 154L369 155L371 150L374 146L376 143L379 146L382 146L384 147L387 148L390 150L392 150L395 150L398 154L400 153L403 153L405 153L408 152L411 152L413 148L416 147L419 149L421 149L424 151L426 149L429 148L432 151L434 148L437 148L440 148L442 151L445 151L448 153L450 153L453 152L455 152L458 150L461 147L463 136L466 136L469 134L471 136L474 135L477 132L479 130L482 125L484 119L487 120L490 119L492 120L495 124L498 127L500 127L503 126L506 127L508 127L511 126L513 124L516 123L519 124L521 124L524 122L527 126L529 121L532 122L534 121L537 122L540 120L542 116L545 122L548 120L550 123L553 125L556 127L558 127L561 127L563 126L566 128L569 126L571 128L574 125L577 126L579 130L582 130L585 130L587 130L590 130L592 136L595 134L598 137L600 136L603 130L606 131L608 126L611 125L613 132L616 132L619 130L621 127L624 120L627 111L629 110L632 103L635 95L637 88L640 89L642 91L645 87L648 81L650 74L653 67L656 65L658 65L661 68L664 66L666 65L669 68L671 70L674 71L677 68L679 74L682 73L685 78L687 78L690 84L693 85L695 85L698 84L700 84L703 85L706 83L708 84L711 86L714 86L716 84L719 81L721 80L724 81L727 79L729 79L732 79L735 79L737 87L740 83L743 79L745 81L748 78L750 79L753 79L756 72L758 71L761 66L764 67L766 73L767 74" fill="none" stroke="#8d8d95" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M767 74L769 73L772 68L775 63L777 64L780 65L782 63L785 56L788 41L790 48L793 46L796 48L798 42L801 42L804 47L806 46L809 34L811 34L814 39L817 34L819 39L822 41L825 40L827 37L830 44L833 42L835 37L838 41L840 41L843 40L846 42L848 36L851 36L854 37L856 38L859 38L861 43L864 38L867 30L869 32L872 32L875 32L877 18L880 20L883 21L885 21L888 17L890 20L893 21L896 25L898 32L901 34L904 40L904 40" fill="none" stroke="#6488f5" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M34 257L37 255L39 254L42 259L45 258L47 258L50 256L52 253L55 251L58 252L60 253L63 252L66 250L68 243L71 248L74 244L76 240L79 245L81 242L84 241L87 236L89 218L92 214L95 222L97 223L100 220L102 219L105 209L108 213L110 212L113 213L116 217L118 213L121 212L124 202L126 200L129 196L131 188L134 179L137 183L139 174L142 172L145 172L147 172L150 174L153 177L155 176L158 176L160 177L163 176L166 176L168 164L171 173L174 177L176 177L179 176L182 176L184 176L187 168L189 167L192 165L195 166L197 162L200 160L203 158L205 152L208 150L210 152L213 151L216 147L218 149L221 151L224 149L226 152L229 152L232 153L234 150L237 147L239 151L242 153L245 153L247 155L250 154L253 149L255 140L258 140L261 140L263 141L266 146L268 146L271 144L274 140L276 143L279 145L282 147L284 147L287 149L290 148L292 147L295 149L297 151L300 149L303 148L305 149L308 150L311 150L313 152L316 154L318 153L321 153L324 151L326 151L329 152L332 152L334 151L337 148L340 151L342 155L345 155L347 153L350 155L353 155L355 157L358 157L361 156L363 155L366 154L369 155L371 150L374 146L376 143L379 146L382 146L384 147L387 148L390 150L392 150L395 150L398 154L400 153L403 153L405 153L408 152L411 152L413 148L416 147L419 149L421 149L424 151L426 149L429 148L432 151L434 148L437 148L440 148L442 151L445 151L448 153L450 153L453 152L455 152L458 150L461 147L463 136L466 136L469 134L471 136L474 135L477 132L479 130L482 125L484 119L487 120L490 119L492 120L495 124L498 127L500 127L503 126L506 127L508 127L511 126L513 124L516 123L519 124L521 124L524 122L527 126L529 121L532 122L534 121L537 122L540 120L542 116L545 122L548 120L550 123L553 125L556 127L558 127L561 127L563 126L566 128L569 126L571 128L574 125L577 126L579 130L582 130L585 130L587 130L590 130L592 136L595 134L598 137L600 136L603 130L606 131L608 126L611 125L613 132L616 132L619 130L621 127L624 120L627 111L629 110L632 103L635 95L637 88L640 89L642 91L645 87L648 81L650 74L653 67L656 65L658 65L661 68L664 66L666 65L669 68L671 70L674 71L677 68L679 74L682 73L685 78L687 78L690 84L693 85L695 85L698 84L700 84L703 85L706 83L708 84L711 86L714 86L716 84L719 81L721 80L724 81L727 79L729 79L732 79L735 79L737 87L740 83L743 79L745 81L748 78L750 79L753 79L756 72L758 71L761 66L764 67L766 73L767 74" fill="none" class="line-known" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M767 74L769 73L772 68L775 63L777 64L780 65L782 63L785 56L788 41L790 48L793 46L796 48L798 42L801 42L804 47L806 46L809 34L811 34L814 39L817 34L819 39L822 41L825 40L827 37L830 44L833 42L835 37L838 41L840 41L843 40L846 42L848 36L851 36L854 37L856 38L859 38L861 43L864 38L867 30L869 32L872 32L875 32L877 18L880 20L883 21L885 21L888 17L890 20L893 21L896 25L898 32L901 34L904 40L904 40" fill="none" class="line-sealed" stroke-width="2" stroke-linejoin="round"/>
           <text class="end" x="911" y="45">$4.74</text>
         </svg>
         <svg class="narrow" viewBox="0 0 340 230" width="340" height="230" role="img" aria-label="Growth of one dollar after costs, on a log scale. It reaches 3.71 dollars in November 2025 and 4.74 dollars in November 2026.">
-          <path d="M34 191H292" stroke="#2b2b2f"/><text x="0" y="196">$1</text>
-          <path d="M34 121H292" stroke="#2b2b2f"/><text x="0" y="126">$2</text>
-          <path d="M34 50H292" stroke="#2b2b2f"/><text x="0" y="55">$4</text>
+          <path d="M34 191H292" class="grid"/><text x="0" y="196">$1</text>
+          <path d="M34 121H292" class="grid"/><text x="0" y="126">$2</text>
+          <path d="M34 50H292" class="grid"/><text x="0" y="55">$4</text>
           <text x="51" y="225" text-anchor="middle">2021</text>
           <text x="133" y="225" text-anchor="middle">2023</text>
           <text x="214" y="225" text-anchor="middle">2025</text>
-          <path d="M34 191L36 193L39 190L41 188L43 186L46 182L48 180L50 162L53 166L55 156L57 159L60 158L62 147L64 137L67 129L69 132L71 133L74 123L76 132L79 132L81 124L83 120L86 113L88 111L90 112L93 115L95 114L97 116L100 106L102 106L104 108L107 109L109 112L111 112L114 111L116 113L118 115L121 114L123 114L125 116L128 116L130 118L132 116L135 110L137 110L139 112L142 116L144 115L146 111L149 112L151 111L154 111L156 114L158 114L161 111L163 101L165 99L168 90L170 91L172 96L175 96L177 93L179 93L182 92L184 91L186 91L189 96L191 95L193 97L196 98L198 98L200 101L203 98L205 95L207 99L210 84L212 73L214 70L217 57L219 51L221 50L224 55L226 56L229 64L231 64L233 64L236 66L238 62L240 61L243 66L245 62L247 61L250 52L251 57" fill="none" stroke="#8d8d95" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M251 57L254 49L256 49L258 38L261 34L263 37L265 32L268 33L270 35L272 33L275 34L277 30L279 35L282 27L284 16L286 19L289 19L291 28L292 33" fill="none" stroke="#6488f5" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M34 191L36 193L39 190L41 188L43 186L46 182L48 180L50 162L53 166L55 156L57 159L60 158L62 147L64 137L67 129L69 132L71 133L74 123L76 132L79 132L81 124L83 120L86 113L88 111L90 112L93 115L95 114L97 116L100 106L102 106L104 108L107 109L109 112L111 112L114 111L116 113L118 115L121 114L123 114L125 116L128 116L130 118L132 116L135 110L137 110L139 112L142 116L144 115L146 111L149 112L151 111L154 111L156 114L158 114L161 111L163 101L165 99L168 90L170 91L172 96L175 96L177 93L179 93L182 92L184 91L186 91L189 96L191 95L193 97L196 98L198 98L200 101L203 98L205 95L207 99L210 84L212 73L214 70L217 57L219 51L221 50L224 55L226 56L229 64L231 64L233 64L236 66L238 62L240 61L243 66L245 62L247 61L250 52L251 57" fill="none" class="line-known" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M251 57L254 49L256 49L258 38L261 34L263 37L265 32L268 33L270 35L272 33L275 34L277 30L279 35L282 27L284 16L286 19L289 19L291 28L292 33" fill="none" class="line-sealed" stroke-width="2" stroke-linejoin="round"/>
           <text class="end" x="299" y="38">$4.74</text>
         </svg>
+      </div>
     </figure>
   </section>
 
   <section class="projects">
     <h2>Other projects</h2>
     <article class="project">
-      <h3>GOOGL return prediction</h3>
       <div>
+        <h3>GOOGL return prediction</h3>
         <p>LightGBM, TFT and an iTransformer I wrote from the paper, forecasting returns 1, 5 and 20 days
         ahead. The best Sharpe ratio was 1.83 against 1.53 for holding the stock, a gap within chance.</p>
         <div class="links">
           <a href="https://github.com/hamkhadafi/googl-stock-prediction">Code</a>
         </div>
       </div>
+      <figure>
+        <figcaption>Sharpe ratio, with 95% interval</figcaption>
+        <svg viewBox="0 0 320 112" width="320" height="112" role="img" aria-label="iTransformer has a Sharpe ratio of 1.83 with an interval from 0.57 to 3.06. Holding the stock gave 1.53, inside that interval.">
+          <path class="grid" d="M10 84H310"/>
+          <path class="band" d="M63 38H297"/><circle class="dot" cx="182" cy="38" r="7"/>
+          <path class="mark" d="M153 24V84"/>
+          <text class="end" x="186" y="20">1.83 model</text><text x="147" y="72" text-anchor="end">1.53 holding</text>
+          <text x="10" y="106" text-anchor="middle">0</text><text x="104" y="106" text-anchor="middle">1</text><text x="198" y="106" text-anchor="middle">2</text><text x="291" y="106" text-anchor="middle">3</text>
+        </svg>
+      </figure>
     </article>
     <article class="project">
-      <h3>Gojek app reviews</h3>
       <div>
+        <h3>Gojek app reviews</h3>
         <p>I looked for what separates one-star from five-star reviews in 225,000 Indonesian app reviews.
         Among longer ones, GoPay comes up in 21% of the first and 9% of the second, but the LDA topics
         change between runs.</p>
@@ -115,6 +134,13 @@
           <a href="https://github.com/hamkhadafi/gojek-reviews-topic-modeling">Code</a>
         </div>
       </div>
+      <figure>
+        <figcaption>Reviews of 10+ words that mention GoPay</figcaption>
+        <div class="bars">
+          <p><span>1 star</span><i style="width:63.3%"></i><b>21%</b></p>
+          <p><span>5 star</span><i style="width:27.3%"></i><b>9%</b></p>
+        </div>
+      </figure>
     </article>
   </section>
 

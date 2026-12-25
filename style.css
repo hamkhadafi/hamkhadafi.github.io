@@ -1,17 +1,18 @@
-/* Same colours and type as the crypto results page, so the two read as one site.
-   Blue is kept for the sealed year in the chart, focus rings and the main button. */
+/* Colours follow Solarized, an editor theme with a light and a dark side.
+   Grey is data already seen, blue is the sealed year and the main button. */
 :root {
+  color-scheme: light;
+  --bg: #fdf6e3; --panel: #f4ecd6; --line: #dcd4bd;
+  --text: #0b3945; --strong: #002b36; --muted: #52676e;
+  --known: #7b8a8c; --unseen: #1a6aa3; --unseen-hover: #14537f; --on-accent: #ffffff;
+  --display: "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+}
+:root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0b0c;
-  --panel: #131315;
-  --line: #2b2b2f;
-  --text: #c9c9cc;
-  --strong: #f2f2f3;
-  --muted: #9a9aa1;
-  --known: #8d8d95;
-  --unseen: #6488f5;
-  --display: "Space Grotesk", system-ui, sans-serif;
-  --body: Inter, system-ui, sans-serif;
+  --bg: #002b36; --panel: #073642; --line: #1d4c5a;
+  --text: #c3cdcb; --strong: #fdf6e3; --muted: #9aaaab;
+  --known: #8a9b9d; --unseen: #58b0ee; --unseen-hover: #7cc2f3; --on-accent: #002b36;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,7 +36,7 @@ a:active { color: var(--unseen); }
 .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 1.5rem; padding-block: 0.75rem; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
 .top a:hover { text-decoration: underline; }
-.top nav { display: flex; gap: 1.5rem; }
+.top nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 
 h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--strong); text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 1.3rem + 3.2vw, 3.5rem); line-height: 1.08; letter-spacing: -0.02em; max-width: 17ch; }
@@ -50,18 +51,18 @@ h3 { font-size: 1.25rem; line-height: 1.3; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 1.25rem; border: 1px solid var(--muted); border-radius: 6px; font-weight: 500; text-decoration: none; }
 .button:hover { border-color: var(--strong); background: var(--panel); }
-.button.main { background: var(--unseen); border-color: var(--unseen); color: var(--bg); }
-.button.main:hover { background: #86a3f8; border-color: #86a3f8; }
+.button.main { background: var(--unseen); border-color: var(--unseen); color: var(--on-accent); }
+.button.main:hover { background: var(--unseen-hover); border-color: var(--unseen-hover); }
 .button:active { transform: translateY(1px); }
 
 .links { display: flex; flex-wrap: wrap; column-gap: 1.75rem; margin-top: 0.5rem; }
 .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 
-.feature { padding: clamp(1.25rem, 4vw, 2.5rem); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.feature { padding-top: 1.5rem; border-top: 3px solid var(--strong); }
 .feature p, .project p { max-width: 38rem; }
 .feature h2 + p { margin-top: 1rem; }
 .feature figure { margin-top: 1.75rem; }
-.feature svg { width: 100%; height: auto; }
+.project svg, .feature svg { width: 100%; height: auto; }
 figcaption { display: flex; flex-wrap: wrap; gap: 0.15rem 1.25rem; margin-bottom: 0.5rem; font-size: 0.9375rem; color: var(--muted); }
 figcaption i { display: inline-block; width: 1.1rem; height: 3px; margin: 0 0.5rem 0.25em 0; border-radius: 2px; }
 .known { background: var(--known); }
@@ -80,18 +81,53 @@ footer { margin-top: clamp(4rem, 9vw, 7rem); padding-block: 2rem 2.5rem; border-
 footer p a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
 
 @media (min-width: 44rem) {
-  .opening { display: grid; grid-template-columns: 1fr clamp(11rem, 24vw, 16rem); column-gap: 3rem; align-items: center; }
+  .opening { display: grid; grid-template-columns: 1fr clamp(9rem, 18vw, 12rem); column-gap: 3rem; align-items: center; }
   .opening img { grid-column: 2; grid-row: 1; width: 100%; margin: 0; }
   .opening > div { grid-column: 1; grid-row: 1; }
-  .project { display: grid; grid-template-columns: 17rem 1fr; column-gap: 2.5rem; padding-bottom: 1.25rem; }
-  .project p { margin-top: 0; }
+  .project { display: grid; grid-template-columns: 1fr 20rem; column-gap: 3rem; align-items: center; }
   dl div { display: grid; grid-template-columns: 17rem 1fr; column-gap: 2.5rem; }
 }
 
-.feature text { font: 400 15px var(--body); fill: var(--muted); }
-.feature text.end { fill: var(--strong); font-weight: 500; }
+svg text { font: 400 15px var(--body); fill: var(--muted); }
+svg text.end { fill: var(--strong); font-weight: 500; }
 .feature svg.narrow { display: none; }
 @media (max-width: 40rem) {
   .feature svg.wide { display: none; }
   .feature svg.narrow { display: block; }
+}
+
+.button, .theme { cursor: pointer; font: 500 1rem var(--body); }
+.button { transition: background-color 0.15s, border-color 0.15s; }
+.theme { min-height: 44px; padding: 0 0.7rem; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--strong); }
+.theme:hover { border-color: var(--strong); }
+.top nav { align-items: center; }
+
+.grid { stroke: var(--line); }
+.line-known { stroke: var(--known); }
+.line-sealed { stroke: var(--unseen); }
+.chart { position: relative; touch-action: pan-y; }
+.chart.live { cursor: crosshair; }
+.chart .cover { fill: var(--panel); }
+.chart .cursor { stroke: var(--muted); }
+.chart .point { fill: var(--strong); }
+.chart-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-block: 1rem; min-height: 3.5rem; }
+.chart-bar p { font-variant-numeric: tabular-nums; }
+
+.project figure { margin-top: 1.25rem; max-width: 20rem; }
+.project figcaption { margin-bottom: 0.75rem; }
+.band { stroke: var(--known); stroke-width: 6; stroke-linecap: round; }
+.dot { fill: var(--strong); }
+.mark { stroke: var(--unseen); stroke-width: 2.5; }
+.bars p { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.5rem; }
+.bars span { flex: 0 0 3.4rem; font-size: 0.9375rem; color: var(--muted); }
+.bars i { height: 1.5rem; margin-right: 0; background: var(--known); border-radius: 2px; }
+.bars p:first-child i { background: var(--unseen); }
+.bars b { color: var(--strong); font-weight: 600; }
+@media (min-width: 44rem) { .project figure { margin-top: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .drawing { animation: draw 1.1s ease-out; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+}
+@media (max-width: 24rem) {
+  .top nav { column-gap: 1rem; }
 }
